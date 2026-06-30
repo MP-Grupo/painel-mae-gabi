@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cursos Online Mãe Gabi — Painel do Projeto</title>
+<style>
+  :root{
+    --ink:#241338; --panel:#2C1B4D; --panel2:#352459;
+    --gold:#C9A24B; --gold-l:#E4CE8F;
+    --gabi:#7B5BC4; --alan:#37A86B; --gabriel:#C9A24B;
+    --text:#EDE7F6; --mute:#A99BC9; --line:rgba(255,255,255,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);
+    background:radial-gradient(1200px 700px at 80% -10%, #3A2568 0%, transparent 60%), linear-gradient(165deg,#241338 0%,#190D2A 100%);
+    min-height:100vh}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 70px}
+  button{font-family:inherit}
+
+  /* HEADER */
+  header{padding:38px 0 6px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .badge{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#5B3E8F,#C9A24B);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:20px;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .brand .eyebrow{color:var(--gold-l);font-size:11.5px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase}
+  .brand .nm{font-family:Georgia,serif;font-size:20px;color:#fff;line-height:1.1}
+  h1{font-family:Georgia,serif;font-size:38px;font-weight:700;line-height:1.07;margin-top:22px}
+  h1 .thin{display:block;font-size:17px;font-weight:400;color:var(--mute);font-family:'Segoe UI',sans-serif;margin-top:9px}
+  .status{display:inline-flex;align-items:center;gap:9px;margin-top:15px;background:rgba(201,162,75,.14);
+    border:1px solid rgba(201,162,75,.4);color:var(--gold-l);font-weight:700;font-size:13px;padding:7px 15px;border-radius:30px}
+  .pulse{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,162,75,.5)}70%{box-shadow:0 0 0 9px rgba(201,162,75,0)}100%{box-shadow:0 0 0 0 rgba(201,162,75,0)}}
+
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 0;border-bottom:1px solid var(--line)}
+  .tabs button{background:none;border:none;cursor:pointer;color:var(--mute);font-size:15px;font-weight:700;padding:12px 16px;border-radius:10px 10px 0 0;position:relative;transition:.15s}
+  .tabs button:hover{color:var(--text)}
+  .tabs button.active{color:#fff}
+  .tabs button.active::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;background:var(--gold);border-radius:3px}
+
+  .view{display:none;animation:fade .25s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .panel{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:22px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:30px 0 16px}
+  .sec-head h2{font-family:Georgia,serif;font-size:23px;color:#fff}
+  .sec-head .tag{color:var(--gold-l);font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+  .metric{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;overflow:hidden}
+  .metric::after{content:"";position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;background:rgba(201,162,75,.07)}
+  .metric .big{font-family:Georgia,serif;font-size:34px;font-weight:700;color:#fff;line-height:1}
+  .metric .lbl{color:var(--mute);font-size:13px;margin-top:7px;line-height:1.3}
+  .metric .ic{font-size:18px;margin-bottom:5px}
+
+  .ovgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin-top:24px}
+  .ring-card{display:flex;align-items:center;gap:22px}
+  .ring{position:relative;flex:0 0 auto}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .pc{font-family:Georgia,serif;font-size:30px;font-weight:700;color:#fff}
+  .ring .pl{font-size:11px;color:var(--mute)}
+  .person{margin-bottom:14px}
+  .person .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .person .nm{font-weight:700;font-size:14px;display:flex;align-items:center;gap:9px}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .person .ct{color:var(--mute);font-size:12.5px}
+  .bar{height:9px;border-radius:6px;background:rgba(255,255,255,.10);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px;transition:width .4s}
+
+  .timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .tl{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:14px 13px;position:relative;cursor:pointer;transition:.15s}
+  .tl:hover{border-color:rgba(201,162,75,.45);transform:translateY(-2px)}
+  .tl .wk{font-size:11px;font-weight:700;color:var(--gold-l);letter-spacing:1px;text-transform:uppercase}
+  .tl .t{font-weight:700;font-size:14px;margin:7px 0 8px;color:#fff}
+  .tl .mini{height:6px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+  .tl .mini i{display:block;height:100%;background:var(--gold)}
+  .tl .mc{font-size:11px;color:var(--mute);margin-top:6px}
+
+  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .course{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .course .top{padding:15px 18px;font-weight:700;font-size:13.5px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+  .course .top.t1{background:linear-gradient(110deg,#5B3E8F,#7B5BC4)}
+  .course .top.t2{background:linear-gradient(110deg,#3F2A66,#5B3E8F)}
+  .course .top.t3{background:linear-gradient(110deg,#9A7728,#C9A24B)}
+  .course .top .when{font-size:11px;font-weight:600;opacity:.85}
+  .course ul{list-style:none;padding:12px 18px 16px}
+  .course li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;align-items:center;gap:9px}
+  .course li:last-child{border-bottom:none}
+  .course li::before{content:"✦";color:var(--gold);font-size:11px}
+
+  .chips{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 14px;align-items:center}
+  .chip{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:13.5px;font-weight:700;padding:8px 15px;border-radius:30px;display:flex;align-items:center;gap:8px;transition:.15s}
+  .chip:hover{background:rgba(255,255,255,.10)}
+  .chip.active{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+
+  /* quick add */
+  .quickadd{display:flex;gap:9px;flex-wrap:wrap;align-items:center;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:14px}
+  .quickadd input[type=text]{flex:1;min-width:200px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 13px;font-size:14px;outline:none}
+  .quickadd input[type=text]:focus{border-color:var(--gold)}
+  .quickadd select,.quickadd input[type=date]{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 11px;font-size:13.5px;outline:none}
+  .quickadd select option{color:#000}
+  .addbtn{background:var(--gold);color:var(--ink);border:none;border-radius:10px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;transition:.15s}
+  .addbtn:hover{background:var(--gold-l)}
+
+  .phase{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;margin-top:13px;overflow:hidden}
+  .ph-head{display:flex;align-items:center;gap:14px;padding:15px 18px;cursor:pointer}
+  .ph-head h3{font-family:Georgia,serif;font-size:17px;color:#fff;flex:1}
+  .ph-meta{display:flex;align-items:center;gap:13px}
+  .ph-bar{width:120px;height:8px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+  .ph-bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+  .ph-ct{font-size:12.5px;color:var(--mute);font-weight:700;min-width:42px;text-align:right}
+  .chev{color:var(--mute);transition:.2s;font-size:13px}
+  .phase.collapsed .chev{transform:rotate(-90deg)}
+  .phase.collapsed .tasklist{display:none}
+  .tasklist{padding:6px 14px 14px}
+  .task{display:flex;align-items:flex-start;gap:12px;padding:11px 10px;border-radius:10px;transition:.12s}
+  .task:hover{background:rgba(255,255,255,.04)}
+  .task.hide{display:none}
+  .cb{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:2px solid #6E5E96;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:.15s}
+  .cb svg{width:13px;height:13px;opacity:0;transition:.15s}
+  .task.done .cb{background:var(--alan);border-color:var(--alan)}
+  .task.done .cb svg{opacity:1}
+  .task.done .tx{text-decoration:line-through;color:var(--mute)}
+  .tmain{flex:1;min-width:0}
+  .tx{font-size:14.5px;line-height:1.4}
+  .tmeta{display:flex;gap:9px;align-items:center;margin-top:6px;flex-wrap:wrap}
+  .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;color:#fff}
+  .prazo{font-size:11.5px;color:var(--mute);font-weight:600}
+  .del{margin-left:auto;background:none;border:none;color:var(--mute);cursor:pointer;font-size:15px;opacity:.5;transition:.15s}
+  .del:hover{opacity:1;color:#E98A8A}
+
+  /* CALENDAR */
+  .calbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+  .calnav{display:flex;align-items:center;gap:10px}
+  .calnav button{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:16px}
+  .calnav button:hover{background:rgba(255,255,255,.14)}
+  .calnav .mlabel{font-family:Georgia,serif;font-size:20px;color:#fff;min-width:180px;text-align:center;text-transform:capitalize}
+  .startpick{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--mute)}
+  .startpick input{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 10px;outline:none}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+  .cah{text-align:center;font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;padding-bottom:4px}
+  .cell{min-height:92px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:11px;padding:7px 7px 5px;cursor:pointer;transition:.12s;position:relative;overflow:hidden}
+  .cell:hover{background:rgba(255,255,255,.07);border-color:rgba(201,162,75,.4)}
+  .cell.empty{background:none;border:none;cursor:default}
+  .cell.today{border-color:var(--gold)}
+  .cell.today .dn{color:var(--gold);font-weight:800}
+  .cell.sel{outline:2px solid var(--gold)}
+  .dn{font-size:12.5px;font-weight:700;color:var(--text)}
+  .ev{font-size:10.5px;line-height:1.25;border-radius:5px;padding:2px 5px;margin-top:3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev.more{background:none;color:var(--mute);padding:0 5px}
+  .daypanel{margin-top:16px;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:18px}
+  .daypanel h4{font-family:Georgia,serif;font-size:17px;color:#fff;margin-bottom:12px}
+  .dayitem{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .dayitem:last-child{border-bottom:none}
+  .legendrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--mute)}
+  .legendrow span{display:flex;align-items:center;gap:7px}
+
+  .info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .info-grid .l{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:17px}
+  .info-grid .l .k{font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+  .info-grid .l .v{font-family:Georgia,serif;font-size:24px;color:#fff;margin:6px 0 5px}
+  .info-grid .l .x{font-size:12px;color:var(--mute);line-height:1.35}
+  .links{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}
+  .link{display:block;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:inherit;transition:.18s}
+  .link:hover{border-color:rgba(201,162,75,.5);transform:translateY(-3px)}
+  .link .ic{font-size:20px;margin-bottom:9px}
+  .link .t{font-weight:700;color:#fff;font-size:14.5px}
+  .link .d{color:var(--mute);font-size:12px;margin-top:4px;line-height:1.35}
+  .link .go{color:var(--gold-l);font-size:12px;font-weight:700;margin-top:9px;display:inline-block}
+
+  .resetbar{text-align:center;margin-top:24px}
+  .reset{background:none;border:1px solid var(--line);color:var(--mute);border-radius:20px;padding:8px 16px;cursor:pointer;font-size:12.5px}
+  .reset:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+  .foot{margin-top:26px;text-align:center;color:var(--mute);font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:20px}
+  .empty-note{color:var(--mute);font-size:13px;font-style:italic;padding:10px 2px}
+
+  @media(max-width:880px){
+    .metrics,.info-grid,.links{grid-template-columns:repeat(2,1fr)}
+    .timeline{grid-template-columns:repeat(2,1fr)}
+    .courses{grid-template-columns:1fr}
+    .ovgrid{grid-template-columns:1fr}
+    h1{font-size:30px}
+    .cell{min-height:74px}
+    .ev{font-size:9px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="badge">✦</div>
+      <div>
+        <div class="eyebrow">Painel do Projeto</div>
+        <div class="nm">Cursos Online Mãe Gabi</div>
+      </div>
+    </div>
+    <h1>Da tradição do terreiro ao digital
+      <span class="thin">Um método claro para transformar conhecimento presencial em cursos online.</span>
+    </h1>
+    <div class="status"><span class="pulse"></span> Fase atual: Pré-lançamento · MVP em ~5 semanas</div>
+
+    <div class="tabs" id="tabs">
+      <button data-v="overview" class="active">Visão geral</button>
+      <button data-v="tasks">Tarefas</button>
+      <button data-v="calendar">Calendário</button>
+      <button data-v="info">Cursos &amp; Estrutura</button>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <div class="view active" id="view-overview">
+    <div class="metrics">
+      <div class="metric"><div class="ic">🎯</div><div class="big">3</div><div class="lbl">cursos no lançamento</div></div>
+      <div class="metric"><div class="ic">🗓️</div><div class="big">5</div><div class="lbl">semanas de execução</div></div>
+      <div class="metric"><div class="ic">🧩</div><div class="big">6</div><div class="lbl">fases do plano</div></div>
+      <div class="metric"><div class="ic">✅</div><div class="big"><span id="m-pct">0</span>%</div><div class="lbl">do plano concluído</div></div>
+    </div>
+
+    <div class="ovgrid">
+      <div class="panel ring-card">
+        <div class="ring">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="11"/>
+            <circle id="ovring" cx="60" cy="60" r="52" fill="none" stroke="#C9A24B" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+          </svg>
+          <div class="ctr"><div class="pc"><span id="ov-pct">0</span>%</div><div class="pl">concluído</div></div>
+        </div>
+        <div>
+          <div style="font-family:Georgia,serif;font-size:18px;color:#fff;margin-bottom:4px">Progresso geral</div>
+          <div style="color:var(--mute);font-size:13px;line-height:1.5">Marque as tarefas na aba <b style="color:var(--gold-l)">Tarefas</b>. O progresso fica salvo neste aparelho.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="font-family:Georgia,serif;font-size:18px;color:#fff;margin-bottom:14px">Por responsável</div>
+        <div class="person" data-p="gabi">
+          <div class="row"><span class="nm"><span class="dot" style="background:var(--gabi)"></span>Mãe Gabi · estrela</span><span class="ct"><span class="pd">0</span>/<span class="pt">18</span></span></div>
+          <div class="bar"><i style="width:0;background:var(--gabi)"></i></div>
+        </div>
+        <div class="person" data-p="alan">
+          <div class="row"><span class="nm"><span class="dot" style="background:var(--alan)"></span>Alan · produção</span><span class="ct"><span class="pd">0</span>/<span class="pt">21</span></span></div>
+          <div class="bar"><i style="width:0;background:var(--alan)"></i></div>
+        </div>
+        <div class="person" data-p="gabriel">
+          <div class="row"><span class="nm"><span class="dot" style="background:var(--gabriel)"></span>Gabriel · jurídico</span><span class="ct"><span class="pd">0</span>/<span class="pt">16</span></span></div>
+          <div class="bar"><i style="width:0;background:var(--gabriel)"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head"><span class="tag">Cronograma</span><h2>Do sim à primeira venda</h2></div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+  <!-- TASKS -->
+  <div class="view" id="view-tasks">
+    <div class="sec-head"><span class="tag">Plano de ação</span><h2>Tarefas do projeto</h2></div>
+
+    <div class="quickadd">
+      <input type="text" id="qa-text" placeholder="Adicionar uma tarefa sua…">
+      <select id="qa-who">
+        <option value="gabi">Mãe Gabi</option>
+        <option value="alan">Alan</option>
+        <option value="gabriel">Gabriel</option>
+        <option value="outro">Outro</option>
+      </select>
+      <input type="date" id="qa-date" title="Data (opcional)">
+      <button class="addbtn" id="qa-add">+ Adicionar</button>
+    </div>
+
+    <div class="chips" id="chips">
+      <div class="chip active" data-f="all">Todos</div>
+      <div class="chip" data-f="gabi"><span class="dot" style="background:var(--gabi)"></span>Mãe Gabi</div>
+      <div class="chip" data-f="alan"><span class="dot" style="background:var(--alan)"></span>Alan</div>
+      <div class="chip" data-f="gabriel"><span class="dot" style="background:var(--gabriel)"></span>Gabriel</div>
+    </div>
+
+    <div id="myphase"></div>
+    <div id="phases"></div>
+    <div class="resetbar"><button class="reset" id="reset">↺ Limpar progresso e tarefas adicionadas</button></div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="view" id="view-calendar">
+    <div class="sec-head"><span class="tag">Agenda</span><h2>Calendário do projeto</h2></div>
+    <div class="panel">
+      <div class="calbar">
+        <div class="calnav">
+          <button id="prevm">‹</button>
+          <div class="mlabel" id="mlabel">—</div>
+          <button id="nextm">›</button>
+          <button id="todaybtn" style="width:auto;padding:0 14px;font-size:13px;font-weight:700">Hoje</button>
+        </div>
+        <div class="startpick">
+          <span>Início do projeto:</span>
+          <input type="date" id="startdate">
+        </div>
+      </div>
+      <div class="calgrid" id="calhead"></div>
+      <div class="calgrid" id="calgrid" style="margin-top:7px"></div>
+      <div class="legendrow">
+        <span><span class="dot" style="background:var(--gabi)"></span>Mãe Gabi</span>
+        <span><span class="dot" style="background:var(--alan)"></span>Alan</span>
+        <span><span class="dot" style="background:var(--gabriel)"></span>Gabriel</span>
+        <span style="font-style:italic">Clique em um dia para ver e adicionar tarefas.</span>
+      </div>
+      <div class="daypanel" id="daypanel" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div class="view" id="view-info">
+    <div class="sec-head"><span class="tag">O produto</span><h2>Portfólio em três fases</h2></div>
+    <div class="courses">
+      <div class="course">
+        <div class="top t1">FASE 1 · MVP <span class="when">~5 semanas</span></div>
+        <ul><li>Baralho Cigano 101</li><li>Energia das Pedras · Módulo 1</li><li>Energia das Pedras · Módulo 2</li><li>Combo Pedras 1+2</li></ul>
+      </div>
+      <div class="course">
+        <div class="top t2">FASE 2 · Crescimento <span class="when">Mês 2–3</span></div>
+        <ul><li>Teologia de terreiro</li><li>Benzimento: prática e fundamento</li><li>Tarô básico (opcional)</li></ul>
+      </div>
+      <div class="course">
+        <div class="top t3">FASE 3 · Escala <span class="when">Mês 3+</span></div>
+        <ul><li>Vivências (Exu, Pombagira)</li><li>Membership mensal</li><li>Mentoria de Tarô 1:1</li></ul>
+      </div>
+    </div>
+
+    <div class="sec-head"><span class="tag">Estrutura</span><h2>Bases do projeto</h2></div>
+    <div class="info-grid">
+      <div class="l"><div class="k">Empresa</div><div class="v">SLU</div><div class="x">Sociedade Limitada Unipessoal — simples de abrir e manter.</div></div>
+      <div class="l"><div class="k">Regime</div><div class="v">Simples</div><div class="x">Simples Nacional — uma guia única por mês.</div></div>
+      <div class="l"><div class="k">Plataforma</div><div class="v">Hotmart</div><div class="x">Hospedagem dos cursos e processamento das vendas.</div></div>
+      <div class="l"><div class="k">Conformidade</div><div class="v">LGPD</div><div class="x">Termos de uso, privacidade e direito de imagem.</div></div>
+    </div>
+
+    <div class="sec-head"><span class="tag">Entregas</span><h2>Tudo do projeto</h2></div>
+    <div class="links">
+      <a class="link" href="https://trello.com/b/ZsgyV80Q/cursos-online-mae-gabi" target="_blank"><div class="ic">📋</div><div class="t">Quadro Trello</div><div class="d">Acompanhamento colaborativo dos três.</div><span class="go">Abrir →</span></a>
+      <a class="link" href="Apresentacao_Mae_Gabi_Aprovacao.pptx"><div class="ic">🖥️</div><div class="t">Apresentação</div><div class="d">Deck de aprovação (10 slides).</div><span class="go">Abrir →</span></a>
+      <a class="link" href="Plano_de_Acao_Imediato_Mae_Gabi.docx"><div class="ic">📝</div><div class="t">Plano de Ação</div><div class="d">Quem faz o quê, por semana.</div><span class="go">Abrir →</span></a>
+      <a class="link" href="Quadro_de_Tarefas_Mae_Gabi.html"><div class="ic">✅</div><div class="t">Checklist</div><div class="d">Versão simples de marcar.</div><span class="go">Abrir →</span></a>
+    </div>
+  </div>
+
+  <div class="foot">
+    Painel do projeto <strong style="color:var(--gold-l)">Cursos Online Mãe Gabi</strong><br>
+    A decisão final é sempre da Mãe Gabi, dona do projeto e do conteúdo.
+  </div>
+</div>
+
+<script>
+const PEOPLE = {gabi:{n:"Mãe Gabi",c:"#7B5BC4"}, alan:{n:"Alan",c:"#37A86B"}, gabriel:{n:"Gabriel",c:"#C9A24B"}, outro:{n:"Outro",c:"#8A7CA8"}};
+// phaseOffset = dias a partir do início; dentro da fase, soma o offset do prazo
+const PHASES = [
+  {name:"Passo zero — Reunião", off:-3, tasks:[
+    ["gabi","Confirmar a denominação correta da casa (Umbanda/nomenclatura própria)","Reunião",0],
+    ["gabi","Confirmar o nome real da vivência (Exu / Pombagira)","Reunião",0],
+    ["gabi","Definir os 3 cursos do MVP","Reunião",0],
+    ["gabi","Decisão GO/NO-GO e marcar dias de gravação","Reunião",0],
+  ]},
+  {name:"Semana 1 — Preparação", off:0, tasks:[
+    ["gabi","Aprovar os 3 cursos do MVP e a ordem das aulas","Dia 1",0],
+    ["gabi","Separar material pronto do Baralho Cigano (e-book, anotações)","Dia 2",1],
+    ["gabi","Escolher 2–3 dias para gravar","Dia 2",1],
+    ["gabi","Tirar fotos no terreiro (perfil e páginas)","Dia 4",3],
+    ["alan","Pesquisar e orçar equipamento: mic, ring light, tripé","Dia 2",1],
+    ["alan","Abrir conta Hotmart e completar o perfil","Dia 3",2],
+    ["alan","Criar estrutura de pastas (Dropbox/Drive)","Dia 3",2],
+    ["alan","Montar lista dos 50+ contatos (WhatsApp)","Dia 4",3],
+    ["alan","Reservar e preparar o espaço de gravação","Dia 5",4],
+    ["gabriel","Contatar contador e iniciar abertura da SLU no Simples","Dia 1",0],
+    ["gabriel","Reunir documentos da Mãe Gabi (RG, CPF, comprovante)","Dia 2",1],
+    ["gabriel","Rascunhar contrato com prestador (cessão de PI + confidencialidade)","Dia 4",3],
+    ["gabriel","Levantar modelos de Termos de Uso e LGPD","Dia 5",4],
+  ]},
+  {name:"Semana 2 — Conteúdo", off:7, tasks:[
+    ["gabi","Revisar os roteiros das aulas (tópicos e ordem)","Dia 1–2",0],
+    ["gabi","Gravar vídeo de apresentação para a página (3–5 min)","Dia 3",2],
+    ["gabi","Pedir depoimentos reais a 3–5 alunos (com autorização)","Dia 4",3],
+    ["alan","Escrever os roteiros das aulas dos 3 cursos","Dia 1–2",0],
+    ["alan","Criar capas/thumbnails no Canva","Dia 2–3",1],
+    ["alan","Montar páginas dos cursos na Hotmart (copy, cupom)","Dia 3–4",2],
+    ["alan","Criar perfis: Instagram (bio, destaques) e TikTok","Dia 4",3],
+    ["alan","Configurar e-mails automáticos da Hotmart","Dia 5",4],
+    ["gabriel","Acompanhar abertura da SLU com o contador","Semana",0],
+    ["gabriel","Finalizar Termos de Uso (reembolso 7 dias)","Dia 3",2],
+    ["gabriel","Finalizar Política de Privacidade (LGPD, guarda 5 anos)","Dia 4",3],
+    ["gabriel","Preparar modelo de autorização de uso de imagem","Dia 2",1],
+    ["gabriel","Fechar e assinar o contrato com o prestador","Dia 5",4],
+  ]},
+  {name:"Semana 3 — Gravação", off:14, tasks:[
+    ["gabi","Gravar Baralho Cigano (4 aulas)","Dia 1",0],
+    ["gabi","Gravar Energia das Pedras Mód. 1 (3 aulas)","Dia 2",1],
+    ["gabi","Gravar Energia das Pedras Mód. 2 (3 aulas)","Dia 3",2],
+    ["alan","Operar câmera, luz e áudio; conferir cada gravação","Dia 1–3",0],
+    ["alan","Backup diário de todo o material","Dia 1–3",0],
+    ["alan","Nomear e organizar os arquivos por curso e aula","Dia 3",2],
+    ["gabriel","Confirmar abertura da SLU concluída (CNPJ + conta PJ + Simples)","Semana",0],
+    ["gabriel","Vincular a conta PJ à Hotmart","Fim da semana",4],
+    ["gabriel","Arquivar autorizações de imagem assinadas","Conforme chegam",0],
+  ]},
+  {name:"Semana 4 — Edição", off:21, tasks:[
+    ["alan","Editar os 10 vídeos (intro, legenda, cortes, marca d'água)","Dia 1–3",0],
+    ["alan","Finalizar e-books/PDFs dos cursos","Dia 2–3",1],
+    ["alan","Subir tudo na Hotmart e testar acesso (celular e PC)","Dia 4",3],
+    ["alan","Testar o checkout completo e o disparo dos e-mails","Dia 4",3],
+    ["gabi","Assistir todas as aulas editadas e aprovar","Dia 3–4",2],
+    ["gabi","Dar o OK final para publicar","Dia 5",4],
+    ["gabriel","Conferir Termos de Uso e Privacidade publicados","Dia 4",3],
+    ["gabriel","Checar a marca d'água nos vídeos","Dia 4",3],
+  ]},
+  {name:"Semana 5 — Lançamento 🚀", off:28, tasks:[
+    ["alan","Publicar os cursos na Hotmart e ativar o cupom","Dia 1",0],
+    ["alan","Enviar mensagem de lançamento aos 50+ contatos (WhatsApp)","Dia 1",0],
+    ["alan","Postar os primeiros Reels/TikToks e stories","Dia 1–3",0],
+    ["alan","Acompanhar o painel de vendas e responder suporte em 24h","Dia 1–5",0],
+    ["gabi","Aparecer nos stories/Reels anunciando o lançamento","Dia 1–2",0],
+    ["gabi","Responder pessoalmente as primeiras mensagens","Dia 1–5",0],
+    ["gabriel","Plantão para dúvidas jurídicas (reembolso, imagem)","Dia 1–5",0],
+    ["gabriel","Agendar a rotina fiscal mensal com o contador (DAS dia 20)","Dia 5",4],
+  ]},
+];
+
+const KEY="maegabi_dash_v3", CKEY="maegabi_custom_v3", SDKEY="maegabi_start_v3";
+let done = JSON.parse(localStorage.getItem(KEY)||"{}");
+let custom = JSON.parse(localStorage.getItem(CKEY)||"[]");
+let filter="all";
+const RING_C = 2*Math.PI*52;
+
+const saveDone=()=>localStorage.setItem(KEY,JSON.stringify(done));
+const saveCustom=()=>localStorage.setItem(CKEY,JSON.stringify(custom));
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+
+// start date default: próxima segunda
+function nextMonday(){const d=new Date();d.setHours(0,0,0,0);const wd=d.getDay();const add=(8-(wd||7))%7||7;d.setDate(d.getDate()+add);return d;}
+let startDate = localStorage.getItem(SDKEY) ? new Date(localStorage.getItem(SDKEY)+"T00:00:00") : nextMonday();
+
+// ----- tabs -----
+document.getElementById("tabs").addEventListener("click",e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.remove("active"));
+  e.target.classList.add("active");
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-"+e.target.dataset.v).classList.add("active");
+  if(e.target.dataset.v==="calendar") renderCalendar();
+});
+
+// ----- plan task date -----
+function planDate(pi,ti){
+  const ph=PHASES[pi]; const t=ph.tasks[ti];
+  const d=new Date(startDate); d.setDate(d.getDate()+ph.off+t[3]); return d;
+}
+function tid(pi,ti){return "p"+pi+"t"+ti;}
+
+// ----- build phases (tasks tab) -----
+const phasesEl=document.getElementById("phases");
+function buildPhases(){
+  phasesEl.innerHTML="";
+  PHASES.forEach((ph,pi)=>{
+    const sec=document.createElement("div");
+    sec.className="phase"+(pi>0?" collapsed":""); sec.dataset.pi=pi;
+    const head=document.createElement("div"); head.className="ph-head";
+    head.innerHTML=`<h3>${ph.name}</h3><div class="ph-meta"><div class="ph-bar"><i></i></div><div class="ph-ct"></div><div class="chev">▼</div></div>`;
+    head.onclick=()=>sec.classList.toggle("collapsed");
+    sec.appendChild(head);
+    const list=document.createElement("div"); list.className="tasklist";
+    ph.tasks.forEach((t,ti)=>{
+      const id=tid(pi,ti), pc=PEOPLE[t[0]];
+      const el=document.createElement("div"); el.className="task"+(done[id]?" done":""); el.dataset.who=t[0];
+      el.innerHTML=`<div class="cb"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="tmain"><div class="tx">${t[1]}</div>
+        <div class="tmeta"><span class="pill" style="background:${pc.c}">${pc.n}</span><span class="prazo">⏱ ${t[2]}</span></div></div>`;
+      el.querySelector(".cb").onclick=ev=>{ev.stopPropagation();done[id]=!done[id];saveDone();el.classList.toggle("done",done[id]);refresh();};
+      list.appendChild(el);
+    });
+    sec.appendChild(list); phasesEl.appendChild(sec);
+  });
+}
+
+// ----- my custom tasks -----
+const myEl=document.getElementById("myphase");
+function buildMy(){
+  if(!custom.length){myEl.innerHTML="";return;}
+  const sec=document.createElement("div"); sec.className="phase";
+  sec.innerHTML=`<div class="ph-head" style="cursor:default"><h3>⭐ Minhas tarefas</h3><div class="ph-meta"><div class="ph-ct">${custom.filter(c=>c.done).length}/${custom.length}</div></div></div>`;
+  const list=document.createElement("div"); list.className="tasklist";
+  custom.forEach(c=>{
+    const pc=PEOPLE[c.who]||PEOPLE.outro;
+    const el=document.createElement("div"); el.className="task"+(c.done?" done":""); el.dataset.who=c.who;
+    const dateStr=c.date?("📅 "+c.date.split("-").reverse().join("/")):"";
+    el.innerHTML=`<div class="cb"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="tmain"><div class="tx">${c.title}</div>
+      <div class="tmeta"><span class="pill" style="background:${pc.c}">${pc.n}</span>${dateStr?`<span class="prazo">${dateStr}</span>`:""}</div></div>
+      <button class="del" title="Remover">✕</button>`;
+    el.querySelector(".cb").onclick=()=>{c.done=!c.done;saveCustom();buildMy();applyFilter();refresh();};
+    el.querySelector(".del").onclick=()=>{custom=custom.filter(x=>x.id!==c.id);saveCustom();buildMy();applyFilter();refresh();if(document.getElementById("view-calendar").classList.contains("active"))renderCalendar();};
+    list.appendChild(el);
+  });
+  sec.appendChild(list); myEl.innerHTML=""; myEl.appendChild(sec);
+}
+
+// quick add
+document.getElementById("qa-add").onclick=addCustom;
+document.getElementById("qa-text").addEventListener("keydown",e=>{if(e.key==="Enter")addCustom();});
+function addCustom(){
+  const t=document.getElementById("qa-text").value.trim();
+  if(!t)return;
+  const who=document.getElementById("qa-who").value;
+  const date=document.getElementById("qa-date").value||"";
+  custom.push({id:Date.now()+"_"+Math.random().toString(36).slice(2,6),title:t,who,date,done:false});
+  saveCustom();
+  document.getElementById("qa-text").value=""; document.getElementById("qa-date").value="";
+  buildMy(); applyFilter(); refresh();
+}
+
+// chips
+document.getElementById("chips").addEventListener("click",e=>{
+  const c=e.target.closest(".chip"); if(!c)return;
+  document.querySelectorAll("#chips .chip").forEach(x=>x.classList.remove("active"));
+  c.classList.add("active"); filter=c.dataset.f; applyFilter();
+});
+function applyFilter(){
+  document.querySelectorAll("#view-tasks .task").forEach(t=>t.classList.toggle("hide", filter!=="all"&&t.dataset.who!==filter));
+  document.querySelectorAll("#view-tasks .phase").forEach(sec=>{
+    const vis=[...sec.querySelectorAll(".task")].some(t=>!t.classList.contains("hide"));
+    sec.style.display=vis?"":"none";
+  });
+}
+
+document.getElementById("reset").onclick=()=>{if(confirm("Limpar o progresso e as tarefas que você adicionou?")){done={};custom=[];saveDone();saveCustom();buildPhases();buildMy();applyFilter();refresh();}};
+
+// ----- timeline -----
+const tlEl=document.getElementById("timeline");
+PHASES.forEach((ph,pi)=>{
+  const short=ph.name.split("—")[0].trim();
+  const t=ph.name.split("—")[1]?ph.name.split("—")[1].trim():ph.name;
+  const d=document.createElement("div"); d.className="tl"; d.dataset.pi=pi;
+  d.innerHTML=`<div class="wk">${short}</div><div class="t">${t}</div><div class="mini"><i></i></div><div class="mc"></div>`;
+  d.onclick=()=>{document.querySelector('#tabs button[data-v="tasks"]').click();
+    document.querySelectorAll('#phases .phase').forEach(s=>s.classList.toggle('collapsed',+s.dataset.pi!==pi));
+    document.querySelector('#phases .phase[data-pi="'+pi+'"]').scrollIntoView({behavior:'smooth',block:'start'});};
+  tlEl.appendChild(d);
+});
+
+// ----- refresh stats -----
+function refresh(){
+  let total=0,d=0; const per={gabi:[0,0],alan:[0,0],gabriel:[0,0]};
+  PHASES.forEach((ph,pi)=>{
+    let pt=0,pd=0;
+    ph.tasks.forEach((t,ti)=>{total++;pt++;if(per[t[0]])per[t[0]][1]++;if(done[tid(pi,ti)]){d++;pd++;if(per[t[0]])per[t[0]][0]++;}});
+    const p=pt?Math.round(pd/pt*100):0;
+    const sec=document.querySelector('#phases .phase[data-pi="'+pi+'"]');
+    if(sec){sec.querySelector(".ph-bar i").style.width=p+"%";sec.querySelector(".ph-ct").textContent=pd+"/"+pt;}
+    const tl=document.querySelector('.tl[data-pi="'+pi+'"]');
+    if(tl){tl.querySelector(".mini i").style.width=p+"%";tl.querySelector(".mc").textContent=pd+"/"+pt+" tarefas";}
+  });
+  const pct=total?Math.round(d/total*100):0;
+  document.getElementById("ov-pct").textContent=pct;
+  document.getElementById("m-pct").textContent=pct;
+  document.getElementById("ovring").style.strokeDashoffset=RING_C-RING_C*pct/100;
+  Object.keys(per).forEach(k=>{
+    const card=document.querySelector('.person[data-p="'+k+'"]'); if(!card)return;
+    const [dd,tt]=per[k];
+    card.querySelector(".pd").textContent=dd; card.querySelector(".pt").textContent=tt;
+    card.querySelector(".bar i").style.width=(tt?dd/tt*100:0)+"%";
+  });
+}
+
+// ----- CALENDAR -----
+const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+let viewY, viewM, selDay=null;
+const sdInput=document.getElementById("startdate");
+sdInput.value=iso(startDate);
+sdInput.addEventListener("change",()=>{
+  if(sdInput.value){startDate=new Date(sdInput.value+"T00:00:00");localStorage.setItem(SDKEY,sdInput.value);renderCalendar();}
+});
+document.getElementById("prevm").onclick=()=>{viewM--;if(viewM<0){viewM=11;viewY--;}drawCal();};
+document.getElementById("nextm").onclick=()=>{viewM++;if(viewM>11){viewM=0;viewY++;}drawCal();};
+document.getElementById("todaybtn").onclick=()=>{const t=new Date();viewY=t.getFullYear();viewM=t.getMonth();drawCal();};
+
+function eventsByDate(){
+  const map={};
+  const push=(ds,obj)=>{(map[ds]=map[ds]||[]).push(obj);};
+  PHASES.forEach((ph,pi)=>ph.tasks.forEach((t,ti)=>{
+    push(iso(planDate(pi,ti)),{title:t[1],who:t[0],done:!!done[tid(pi,ti)],plan:true});
+  }));
+  custom.forEach(c=>{if(c.date)push(c.date,{title:c.title,who:c.who,done:c.done,plan:false,id:c.id});});
+  return map;
+}
+function renderCalendar(){
+  const ch=document.getElementById("calhead");
+  if(!ch.children.length){ch.innerHTML=DOW.map(d=>`<div class="cah">${d}</div>`).join("");}
+  if(viewY===undefined){viewY=startDate.getFullYear();viewM=startDate.getMonth();}
+  sdInput.value=iso(startDate);
+  drawCal();
+}
+function drawCal(){
+  document.getElementById("mlabel").textContent=MES[viewM]+" "+viewY;
+  const grid=document.getElementById("calgrid"); grid.innerHTML="";
+  const evs=eventsByDate();
+  const first=new Date(viewY,viewM,1); const startW=first.getDay();
+  const days=new Date(viewY,viewM+1,0).getDate();
+  const todayIso=iso(new Date());
+  for(let i=0;i<startW;i++){const e=document.createElement("div");e.className="cell empty";grid.appendChild(e);}
+  for(let dnum=1;dnum<=days;dnum++){
+    const ds=viewY+"-"+pad(viewM+1)+"-"+pad(dnum);
+    const cell=document.createElement("div"); cell.className="cell"+(ds===todayIso?" today":"")+(ds===selDay?" sel":"");
+    let html=`<div class="dn">${dnum}</div>`;
+    const list=evs[ds]||[];
+    list.slice(0,3).forEach(o=>{const c=(PEOPLE[o.who]||PEOPLE.outro).c;html+=`<div class="ev" style="background:${c};${o.done?'opacity:.45;text-decoration:line-through':''}">${o.title}</div>`;});
+    if(list.length>3)html+=`<div class="ev more">+${list.length-3} mais</div>`;
+    cell.innerHTML=html;
+    cell.onclick=()=>{selDay=ds;drawCal();openDay(ds,list);};
+    grid.appendChild(cell);
+  }
+}
+function openDay(ds,list){
+  const p=document.getElementById("daypanel"); p.style.display="block";
+  const pretty=ds.split("-").reverse().join("/");
+  let h=`<h4>📅 ${pretty}</h4>`;
+  if(!list.length) h+=`<div class="empty-note">Nenhuma tarefa neste dia. Adicione uma abaixo.</div>`;
+  list.forEach(o=>{const c=(PEOPLE[o.who]||PEOPLE.outro).c;
+    h+=`<div class="dayitem"><span class="dot" style="background:${c}"></span><span style="${o.done?'text-decoration:line-through;color:var(--mute)':''}">${o.title}</span><span class="prazo" style="margin-left:auto">${o.plan?'plano':'minha'}</span></div>`;});
+  h+=`<div class="quickadd" style="margin-top:14px">
+      <input type="text" id="day-text" placeholder="Nova tarefa para ${pretty}…">
+      <select id="day-who"><option value="gabi">Mãe Gabi</option><option value="alan">Alan</option><option value="gabriel">Gabriel</option><option value="outro">Outro</option></select>
+      <button class="addbtn" id="day-add">+ Adicionar</button></div>`;
+  p.innerHTML=h;
+  document.getElementById("day-add").onclick=()=>{
+    const t=document.getElementById("day-text").value.trim(); if(!t)return;
+    const who=document.getElementById("day-who").value;
+    custom.push({id:Date.now()+"_"+Math.random().toString(36).slice(2,6),title:t,who,date:ds,done:false});
+    saveCustom(); buildMy(); applyFilter(); refresh(); drawCal();
+    openDay(ds,(eventsByDate()[ds]||[]));
+  };
+  document.getElementById("day-text").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("day-add").click();});
+}
+
+// init
+buildPhases(); buildMy(); applyFilter(); refresh();
+</script>
+</body>
+</html>
